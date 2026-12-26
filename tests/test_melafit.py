@@ -483,15 +483,22 @@ class TestFit(unittest.TestCase):
         self.assertTrue(np.isfinite(res.r2))
 
     def test_nan_result_close_to_clean(self):
-        """Fit with NaN values should produce parameters close to the clean fit."""
+        """Fit with NaN values should produce a curve close to the clean fit.
+
+        Parameters are not compared directly: different parameter
+        combinations of bsbcf can produce nearly identical curves, and the
+        optimizer may reach either one depending on platform-specific
+        floating-point rounding.
+        """
         y = bsbcf(t=self.t, p=BSBCF_PARAMS_ARRAY)
         y_nan = y.copy()
         y_nan[5:8] = np.nan
         res_clean = fit(self.t, y, f=bsbcf)
-        res_nan   = fit(self.t, y_nan, f=bsbcf)
-        np.testing.assert_allclose(res_nan.result.x, res_clean.result.x,
-                                   atol=0.1)
-
+        res_nan = fit(self.t, y_nan, f=bsbcf)
+        curve_clean = bsbcf(t=self.t, p=res_clean.result.x)
+        curve_nan = bsbcf(t=self.t, p=res_nan.result.x)
+        tol = 0.05 * np.ptp(curve_clean)
+        np.testing.assert_allclose(curve_nan, curve_clean, rtol=0, atol=tol)
 
 # ---------------------------------------------------------------------------
 # fitting.py + markers.py — Series input tests
@@ -995,7 +1002,7 @@ class TestPreparePartData(unittest.TestCase):
 
     def test_timestamp_monotonically_increasing(self):
         self.assertTrue(np.all(
-            np.diff(self.p_data.Timestamp) >= np.timedelta64(0)))
+            np.diff(self.p_data.Timestamp) >= np.timedelta64(0, "s")))
 
     def test_only_selected_participant(self):
         self.assertTrue(

@@ -9,6 +9,7 @@ dependencies:
   - pandas
   - openpyxl
   - matplotlib
+  - pytest
   - pip
   - pip:
     - -e .

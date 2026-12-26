@@ -1,6 +1,7 @@
 # melafit
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20573831-blue)](https://doi.org/10.5281/zenodo.20573831)
+[![Tests](https://github.com/vitaliy-ch25/melafit/actions/workflows/tests.yml/badge.svg)](https://github.com/vitaliy-ch25/melafit/actions/workflows/tests.yml)
 
 Python package for **high-precision circadian melatonin profile analysis.** 
 Features a variety of baseline cosine functions for curve fitting 
@@ -24,6 +25,18 @@ Furthermore, the library utilizes a **specialized cost function** developed
 to overcome common optimization hurdles (trivial all-zero solutions),
 ensuring stable convergence even when working with sparse or incomplete
 time series.
+
+Fitting the full profile enables **threshold-free markers**: the center of
+gravity (COG) for the timing and the area under the curve for the amount of
+melatonin secretion. Onset and offset times (DLMOn, DLMOff) depend jointly
+on circadian phase, on the duration and amplitude of secretion, and on the
+chosen threshold, which can be problematic when comparing low and high
+melatonin producers. COG, in contrast, is independent of secretion
+amplitude and reflects the timing of the entire secretion episode. It is
+computed from the fitted continuous curve rather than from the raw samples,
+so it is less affected by irregular sampling intervals or missing samples.
+This requires sampling across the night; for evening-only protocols,
+melafit also estimates DLMO from partial profiles.
 
 Its **extensible architecture** allows users to define custom waveform
 functions, cost functions, and result classes, enabling adaptation to
@@ -305,6 +318,15 @@ high-precision circadian melatonin profile analysis (Version x.y.z).
 DOI: https://doi.org/10.5281/zenodo.20573831
 ```
 
+## Support and contributing
+
+- **Bugs and feature requests:** please open an
+  [issue](https://github.com/vitaliy-ch25/melafit/issues)
+- **Questions:** open an issue with the label "question", or write to
+  [melafit.project@gmail.com](mailto:melafit.project@gmail.com) for
+  inquiries that should not be public
+- **Contributions** are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md)
+
 ## Authors
 
 * Vitaliy Kolodyazhniy – Lead Developer
@@ -314,6 +336,25 @@ DOI: https://doi.org/10.5281/zenodo.20573831
 
 <details markdown="1">
 <summary><strong>Click to expand</strong></summary>
+
+### [v0.6.3](https://github.com/vitaliy-ch25/melafit/releases/tag/v0.6.3) - Community guidelines, CI and metadata
+- New section "Support and contributing" in the README with a project
+  contact address (melafit.project@gmail.com); new file CONTRIBUTING.md
+- Continuous integration: unit tests run automatically on Linux, Windows
+  and macOS with Python 3.12, 3.13 and 3.14; status badge in the README
+- pyproject.toml: authors, maintainer contact, issue tracker link and
+  classifiers for Python 3.13 and 3.14
+- melafit-dev.yml: pytest added as test runner
+- README: explanation of threshold-free markers (COG, area) added to the
+  overview
+- CITATION.cff: affiliation spelling aligned with .zenodo.json
+  ("Centre for Chronobiology")
+- Unit tests: deprecated `np.timedelta64(0)` without a unit replaced;
+  `test_nan_result_close_to_clean` compares fitted curves instead of
+  parameters, so it passes on all platforms
+- Version bumped to 0.6.3 in _version.py and CITATION.cff
+  (version and date-released)
+- No changes to package functionality or API
 
 ### [v0.6.2](https://github.com/vitaliy-ch25/melafit/releases/tag/v0.6.2) - Two-stage fitting example and metadata polish
 - New example `example_two_stage_fit.py` with dataset `dummy_data_two_stage.xlsx`
