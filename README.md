@@ -349,7 +349,9 @@ DOI: https://doi.org/10.5281/zenodo.20573831
   overview
 - CITATION.cff: affiliation spelling aligned with .zenodo.json
   ("Centre for Chronobiology")
-- Unit tests: deprecated `np.timedelta64(0)` without a unit replaced
+- Unit tests: deprecated `np.timedelta64(0)` without a unit replaced;
+  `test_nan_result_close_to_clean` compares fitted curves instead of
+  parameters, so it passes on all platforms
 - Version bumped to 0.6.3 in _version.py and CITATION.cff
   (version and date-released)
 - No changes to package functionality or API
