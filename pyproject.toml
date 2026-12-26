@@ -13,6 +13,13 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [
+    {name = "Vitaliy Kolodyazhniy"},
+    {name = "Christian Cajochen"},
+]
+maintainers = [
+    {name = "Vitaliy Kolodyazhniy", email = "melafit.project@gmail.com"},
+]
 keywords = [
     "melatonin",
     "circadian",
@@ -37,6 +44,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Operating System :: OS Independent",
 ]
 dependencies = [
@@ -53,3 +62,4 @@ version = {attr = "melafit._version.__version__"}
 [project.urls]
 Homepage = "https://github.com/vitaliy-ch25/melafit"
 Documentation = "https://github.com/vitaliy-ch25/melafit#readme"
+"Bug Tracker" = "https://github.com/vitaliy-ch25/melafit/issues"

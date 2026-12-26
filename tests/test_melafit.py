@@ -995,7 +995,7 @@ class TestPreparePartData(unittest.TestCase):
 
     def test_timestamp_monotonically_increasing(self):
         self.assertTrue(np.all(
-            np.diff(self.p_data.Timestamp) >= np.timedelta64(0)))
+            np.diff(self.p_data.Timestamp) >= np.timedelta64(0, "s")))
 
     def test_only_selected_participant(self):
         self.assertTrue(
